@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Calculator"
         mc:Ignorable="d"
+		WindowStyle="None"
         Title="MainWindow" Height="500" Width="350" Background="#B9D4AA">
 	<Window.Resources>
 		<Style x:Key="NumberButton" TargetType="Button">
@@ -33,48 +34,50 @@
 			<Setter Property="Margin" Value="6"/>
 		</Style>
 	</Window.Resources>
-	<Grid>
-		<Grid.RowDefinitions>
-			<RowDefinition Height="2*"/>
-			<RowDefinition Height="*"/>
-			<RowDefinition Height="*"/>
-			<RowDefinition Height="*"/>
-			<RowDefinition Height="*"/>
-			<RowDefinition Height="*"/>
-		</Grid.RowDefinitions>
-		<Grid.ColumnDefinitions>
-			<ColumnDefinition Width="*"/>
-			<ColumnDefinition Width="*"/>
-			<ColumnDefinition Width="*"/>
-			<ColumnDefinition Width="*"/>
-		</Grid.ColumnDefinitions>
+	<Border BorderThickness="20" BorderBrush="#5A827E">
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="2*"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
 
-		<TextBlock Grid.Row="0" Grid.ColumnSpan="4" Text="{Binding Display}" FontSize="45" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+			<TextBlock Grid.Row="0" Grid.ColumnSpan="4" Text="{Binding Display}" FontSize="45" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
 
-		<Button Grid.Row="2" Grid.Column="0" Content="7" Command="{Binding NumberButtonPressCommand}" CommandParameter="7" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="2" Grid.Column="1" Content="8" Command="{Binding NumberButtonPressCommand}" CommandParameter="8" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="2" Grid.Column="2" Content="9" Command="{Binding NumberButtonPressCommand}" CommandParameter="9" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="3" Grid.Column="0" Content="4" Command="{Binding NumberButtonPressCommand}" CommandParameter="4" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="3" Grid.Column="1" Content="5" Command="{Binding NumberButtonPressCommand}" CommandParameter="5" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="3" Grid.Column="2" Content="6" Command="{Binding NumberButtonPressCommand}" CommandParameter="6" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="4" Grid.Column="0" Content="1" Command="{Binding NumberButtonPressCommand}" CommandParameter="1" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="4" Grid.Column="1" Content="2" Command="{Binding NumberButtonPressCommand}" CommandParameter="2" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="4" Grid.Column="2" Content="3" Command="{Binding NumberButtonPressCommand}" CommandParameter="3" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="5" Grid.Column="1" Content="0" Command="{Binding NumberButtonPressCommand}" CommandParameter="0" Style="{StaticResource NumberButton}"/>
-		<Button Grid.Row="5" Grid.Column="2" Content="." Command="{Binding NumberButtonPressCommand}" CommandParameter="." Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="2" Grid.Column="0" Content="7" Command="{Binding NumberButtonPressCommand}" CommandParameter="7" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="2" Grid.Column="1" Content="8" Command="{Binding NumberButtonPressCommand}" CommandParameter="8" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="2" Grid.Column="2" Content="9" Command="{Binding NumberButtonPressCommand}" CommandParameter="9" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="3" Grid.Column="0" Content="4" Command="{Binding NumberButtonPressCommand}" CommandParameter="4" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="3" Grid.Column="1" Content="5" Command="{Binding NumberButtonPressCommand}" CommandParameter="5" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="3" Grid.Column="2" Content="6" Command="{Binding NumberButtonPressCommand}" CommandParameter="6" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="4" Grid.Column="0" Content="1" Command="{Binding NumberButtonPressCommand}" CommandParameter="1" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="4" Grid.Column="1" Content="2" Command="{Binding NumberButtonPressCommand}" CommandParameter="2" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="4" Grid.Column="2" Content="3" Command="{Binding NumberButtonPressCommand}" CommandParameter="3" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="5" Grid.Column="1" Content="0" Command="{Binding NumberButtonPressCommand}" CommandParameter="0" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="5" Grid.Column="2" Content="." Command="{Binding NumberButtonPressCommand}" CommandParameter="." Style="{StaticResource NumberButton}"/>
 
-		<Button Grid.Row="5" Grid.Column="0" Content="+/-" Command="{Binding NumberButtonPressCommand}" CommandParameter="+-" Style="{StaticResource NumberButton}"/>
+			<Button Grid.Row="5" Grid.Column="0" Content="+/-" Command="{Binding NumberButtonPressCommand}" CommandParameter="+-" Style="{StaticResource NumberButton}"/>
 
 
-		<Button Grid.Row="1" Grid.Column="2" Content="%" Command="{Binding OperationButtonPressCommand}" CommandParameter="%" Style="{StaticResource OperationButton}"/>
-		<Button Grid.Row="1" Grid.Column="3" Content="÷" Command="{Binding OperationButtonPressCommand}" CommandParameter="÷" Style="{StaticResource OperationButton}"/>
-		<Button Grid.Row="2" Grid.Column="3" Content="x" Command="{Binding OperationButtonPressCommand}" CommandParameter="x" Style="{StaticResource OperationButton}"/>
-		<Button Grid.Row="3" Grid.Column="3" Content="-" Command="{Binding OperationButtonPressCommand}" CommandParameter="-" Style="{StaticResource OperationButton}"/>
-		<Button Grid.Row="4" Grid.Column="3" Content="+" Command="{Binding OperationButtonPressCommand}" CommandParameter="+" Style="{StaticResource OperationButton}"/>
-		<Button Grid.Row="5" Grid.Column="3" Content="=" Command="{Binding OperationButtonPressCommand}" CommandParameter="=" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="1" Grid.Column="2" Content="%" Command="{Binding OperationButtonPressCommand}" CommandParameter="%" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="1" Grid.Column="3" Content="÷" Command="{Binding OperationButtonPressCommand}" CommandParameter="÷" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="2" Grid.Column="3" Content="x" Command="{Binding OperationButtonPressCommand}" CommandParameter="x" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="3" Grid.Column="3" Content="-" Command="{Binding OperationButtonPressCommand}" CommandParameter="-" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="4" Grid.Column="3" Content="+" Command="{Binding OperationButtonPressCommand}" CommandParameter="+" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="5" Grid.Column="3" Content="=" Command="{Binding OperationButtonPressCommand}" CommandParameter="=" Style="{StaticResource OperationButton}"/>
 
-		<Button Grid.Row="1" Grid.Column="1" Content="C" Command="{Binding ClearButtonPressCommand}" Style="{StaticResource OperationButton}"/>
-		<Button Grid.Row="1" Grid.Column="0" Content="⌫" Command="{Binding BackButtonPressCommand}" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="1" Grid.Column="1" Content="C" Command="{Binding ClearButtonPressCommand}" Style="{StaticResource OperationButton}"/>
+			<Button Grid.Row="1" Grid.Column="0" Content="⌫" Command="{Binding BackButtonPressCommand}" Style="{StaticResource OperationButton}"/>
 
-	</Grid>
+		</Grid>
+	</Border>
 </Window>

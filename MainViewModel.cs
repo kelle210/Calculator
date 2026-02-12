@@ -35,6 +35,10 @@ namespace Calculator
             }
         }
 
+        /// <summary>
+        /// Button press command for number buttons
+        /// </summary>
+        /// <param name="number">number button that was pressed</param>
         [RelayCommand]
         void NumberButtonPress(string number)
         {
@@ -83,7 +87,10 @@ namespace Calculator
 			Display = (_display == "0") ? number : _display + number;
 		}
 
-
+        /// <summary>
+        /// button press command for operation buttons
+        /// </summary>
+        /// <param name="operation"></param>
         [RelayCommand]
         void OperationButtonPress(string operation)
         {
