@@ -1,0 +1,80 @@
+﻿<Window x:Class="Calculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calculator"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="500" Width="350" Background="#B9D4AA">
+	<Window.Resources>
+		<Style x:Key="NumberButton" TargetType="Button">
+			<Setter Property="FontSize" Value="30"/>
+			<Setter Property="Background" Value="#84AE92"/>
+			<Setter Property="Foreground" Value="Black"/>
+			<Setter Property="Margin" Value="4"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border CornerRadius="5" BorderThickness="0" Background="{TemplateBinding Background}">
+							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Content}"/>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter Property="Opacity" Value="0.75"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<Style x:Key="OperationButton" TargetType="Button" BasedOn="{StaticResource NumberButton}">
+			<Setter Property="Background" Value="#FAFFCA"></Setter>
+			<Setter Property="Margin" Value="6"/>
+		</Style>
+	</Window.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="2*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<TextBlock Grid.Row="0" Grid.ColumnSpan="4" Text="{Binding Display}" FontSize="45" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+
+		<Button Grid.Row="2" Grid.Column="0" Content="7" Command="{Binding NumberButtonPressCommand}" CommandParameter="7" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="2" Grid.Column="1" Content="8" Command="{Binding NumberButtonPressCommand}" CommandParameter="8" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="2" Grid.Column="2" Content="9" Command="{Binding NumberButtonPressCommand}" CommandParameter="9" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="3" Grid.Column="0" Content="4" Command="{Binding NumberButtonPressCommand}" CommandParameter="4" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="3" Grid.Column="1" Content="5" Command="{Binding NumberButtonPressCommand}" CommandParameter="5" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="3" Grid.Column="2" Content="6" Command="{Binding NumberButtonPressCommand}" CommandParameter="6" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="4" Grid.Column="0" Content="1" Command="{Binding NumberButtonPressCommand}" CommandParameter="1" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="4" Grid.Column="1" Content="2" Command="{Binding NumberButtonPressCommand}" CommandParameter="2" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="4" Grid.Column="2" Content="3" Command="{Binding NumberButtonPressCommand}" CommandParameter="3" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="5" Grid.Column="1" Content="0" Command="{Binding NumberButtonPressCommand}" CommandParameter="0" Style="{StaticResource NumberButton}"/>
+		<Button Grid.Row="5" Grid.Column="2" Content="." Command="{Binding NumberButtonPressCommand}" CommandParameter="." Style="{StaticResource NumberButton}"/>
+
+		<Button Grid.Row="5" Grid.Column="0" Content="+/-" Command="{Binding NumberButtonPressCommand}" CommandParameter="+-" Style="{StaticResource NumberButton}"/>
+
+
+		<Button Grid.Row="1" Grid.Column="2" Content="%" Command="{Binding OperationButtonPressCommand}" CommandParameter="%" Style="{StaticResource OperationButton}"/>
+		<Button Grid.Row="1" Grid.Column="3" Content="÷" Command="{Binding OperationButtonPressCommand}" CommandParameter="÷" Style="{StaticResource OperationButton}"/>
+		<Button Grid.Row="2" Grid.Column="3" Content="x" Command="{Binding OperationButtonPressCommand}" CommandParameter="x" Style="{StaticResource OperationButton}"/>
+		<Button Grid.Row="3" Grid.Column="3" Content="-" Command="{Binding OperationButtonPressCommand}" CommandParameter="-" Style="{StaticResource OperationButton}"/>
+		<Button Grid.Row="4" Grid.Column="3" Content="+" Command="{Binding OperationButtonPressCommand}" CommandParameter="+" Style="{StaticResource OperationButton}"/>
+		<Button Grid.Row="5" Grid.Column="3" Content="=" Command="{Binding OperationButtonPressCommand}" CommandParameter="=" Style="{StaticResource OperationButton}"/>
+
+		<Button Grid.Row="1" Grid.Column="1" Content="C" Command="{Binding ClearButtonPressCommand}" Style="{StaticResource OperationButton}"/>
+		<Button Grid.Row="1" Grid.Column="0" Content="⌫" Command="{Binding BackButtonPressCommand}" Style="{StaticResource OperationButton}"/>
+
+	</Grid>
+</Window>
